@@ -1,0 +1,290 @@
+[
+  {
+    "title": "Goos Navigator",
+    "kind": "Trading card",
+    "sha256": "b75a0a80c5b7dd60eb669b4cbfb56ff38bd227a398e7baccea11499d5385a65a",
+    "bytes": 470540
+  },
+  {
+    "title": "Rubber Ball",
+    "kind": "Toy",
+    "sha256": "5703ddf5a8be95b2e7473299350b8026b549f4baf5e467d431536afc175f1194",
+    "bytes": 55000
+  },
+  {
+    "title": "Shoe Hat Creature",
+    "kind": "Figure",
+    "sha256": "ae99543eda5d571201c882a735eb1cf84eea0bc187c05d4114823cc39ecf0208",
+    "bytes": 1061968
+  },
+  {
+    "title": "Dirt Coffee",
+    "kind": "Trading card",
+    "sha256": "8fee7a0d867f7f04598b33f2fc17d54aca215bed0bd3ca28cdeb9eafce31ce06",
+    "bytes": 470196
+  },
+  {
+    "title": "Dream Catcher",
+    "kind": "Invention",
+    "sha256": "bad666b72ad8b314d73b1f18b7b5fd77ec111928dace0bb6dfd494adb28476bd",
+    "bytes": 709288
+  },
+  {
+    "title": "Bug Fashion",
+    "kind": "Art brick",
+    "sha256": "d8ed6e2705bed2703d2b529b947901c0bd7f78510cb181dc7d18a84d3c2d601b",
+    "bytes": 36580
+  },
+  {
+    "title": "Little Billy",
+    "kind": "Figure",
+    "sha256": "a0611e1f1a4f6f658b2b964c3cc528e4225552a2d7168b5e0f963b051116b1cf",
+    "bytes": 2101320
+  },
+  {
+    "title": "Compass Hat",
+    "kind": "Trading card",
+    "sha256": "bc85fa3fbf77d435d7efc22e40e3b9f93a418a8523b739f9cf6bb24d43ed40f6",
+    "bytes": 466240
+  },
+  {
+    "title": "Folding Chair",
+    "kind": "Miniature",
+    "sha256": "c18f0211fc97757d59dbd6966538b41e76ef2a10780dbc54c09c88069625e847",
+    "bytes": 82576
+  },
+  {
+    "title": "The Reading Room",
+    "kind": "Diorama",
+    "sha256": "0081fb35ca70668b88f36bca340cc92d0a6730b31c35f529974e016d97695784",
+    "bytes": 6229828
+  },
+  {
+    "title": "Sleep Bot",
+    "kind": "Invention",
+    "sha256": "cdf2ffbb93ff7e51274058d13dae0e9c144cefab2de2f2deacdcd8cad0f02a53",
+    "bytes": 1218904
+  },
+  {
+    "title": "Zine No. 9",
+    "kind": "Miniature",
+    "sha256": "a8b93e8fef28ad027dc5c60d98103ab867113d6ad5bb593c5453bd69ef817590",
+    "bytes": 117228
+  },
+  {
+    "title": "Eggsly",
+    "kind": "Trading card",
+    "sha256": "627db5d1cf03d95a80c2ea83c45ac95750c272d3175a1fd49018da0f9cf1298f",
+    "bytes": 470504
+  },
+  {
+    "title": "The Astronaut",
+    "kind": "Figure",
+    "sha256": "129c1275bc056ce6239e0d51d7b4a5ba4510e47524a64fcd07d2750bff60b6d9",
+    "bytes": 987268
+  },
+  {
+    "title": "Shop Study",
+    "kind": "Art brick",
+    "sha256": "4f2a7edba0873717b1a295c311f124215da2f4234cb4b0702098a0836b798f09",
+    "bytes": 37928
+  },
+  {
+    "title": "Drone Shopping Cart",
+    "kind": "Invention",
+    "sha256": "23726a2e8a147ad314d6b42ee235aa0ea97a89778ea1b0d292d541dc34b83b29",
+    "bytes": 1294328
+  },
+  {
+    "title": "Snail Rider",
+    "kind": "Trading card",
+    "sha256": "394f31374279ee0aa3fb6bd69900e080c2136b404d52eaa3a44c64ae9f5a2193",
+    "bytes": 421452
+  },
+  {
+    "title": "Library Book Rest",
+    "kind": "Miniature",
+    "sha256": "df2f1300d0482a8a7ae59861bcfb313d35623d27c94f07f41a246e2ec287ceee",
+    "bytes": 2088
+  },
+  {
+    "title": "The Littlest Librarian",
+    "kind": "Figure",
+    "sha256": "969452357fe0c6189d5f4930f27f91d01b832ec8b47378836916b409b3b54d6a",
+    "bytes": 2248184
+  },
+  {
+    "title": "Copper Observatory",
+    "kind": "Diorama",
+    "sha256": "c7c22cba6b507a375a61b74255d8b3de36a54e73e5bea69460f4f03a41fdbca0",
+    "bytes": 2009980
+  },
+  {
+    "title": "Plastic Fairy",
+    "kind": "Trading card",
+    "sha256": "643b04cebc7dea1a684390082bac87432bb1c4f5a8aef5ad3b2140e83dfab462",
+    "bytes": 486688
+  },
+  {
+    "title": "Mystery Box",
+    "kind": "Toy",
+    "sha256": "de359b745895c9f7294f38e25bc1a908e714368aeea04ef8bc6282d0431d5d1b",
+    "bytes": 33124
+  },
+  {
+    "title": "Science Generator",
+    "kind": "Invention",
+    "sha256": "e410ee317e1ee74f7eec5ac309b8567dcda04d281873bfc18cbf622157667a79",
+    "bytes": 1832784
+  },
+  {
+    "title": "Winter Salon",
+    "kind": "Diorama",
+    "sha256": "5e32437b44a142f8864d65075da3b6e3e3bb696ba92255f838c43aa6f29723f9",
+    "bytes": 1309892
+  },
+  {
+    "title": "The Bargain",
+    "kind": "Trading card",
+    "sha256": "b5a3e61643f6b9d7220f975d24f1624518e0f4df27755b858c9d5f1b0e5e0588",
+    "bytes": 465852
+  },
+  {
+    "title": "Beach Ball",
+    "kind": "Toy",
+    "sha256": "5af96412c7db15280d61b9e4acafe775bab2ed93cb12b355069b6932396259fb",
+    "bytes": 55936
+  },
+  {
+    "title": "Gooby Hat Guy",
+    "kind": "Figure",
+    "sha256": "82aa4fcb0f7c8e79d3fb4142ffa43d2c1bdf44b54c1ee4c27f6c1816cc4370e0",
+    "bytes": 859788
+  },
+  {
+    "title": "Autonomous Apple",
+    "kind": "Trading card",
+    "sha256": "7f0d524a08214b89e89b8f2622debc28d1686000aae1a40c68703bc9f459d2f3",
+    "bytes": 438040
+  },
+  {
+    "title": "Fact Check Scanner",
+    "kind": "Invention",
+    "sha256": "c6924d1d8b8f4219ed8d87635c919867cdf21965cab4cc5f854827c7f35a7f3b",
+    "bytes": 597252
+  },
+  {
+    "title": "Navigator Goose",
+    "kind": "Figure",
+    "sha256": "5c6bb15a2e1088a15d363b2e4249eeccfd4103f0456eda102008697e27295184",
+    "bytes": 49908
+  },
+  {
+    "title": "Glove Bot",
+    "kind": "Figure",
+    "sha256": "ea8353eb7781e13ee864ca05437061b42254711073e2e55eefc9b1d764ec7ba0",
+    "bytes": 841156
+  },
+  {
+    "title": "Funny Business",
+    "kind": "Trading card",
+    "sha256": "e8656ed9b79a66df270888154587d6e913eb664297526cba92f9dda1ac400629",
+    "bytes": 483604
+  },
+  {
+    "title": "Wooden Chair",
+    "kind": "Miniature",
+    "sha256": "2b47d3877f54986f1fe8d7d27f02b17a0a15dc234a9c00838dde7cb5254bf4c1",
+    "bytes": 170308
+  },
+  {
+    "title": "The Reservoir",
+    "kind": "Diorama",
+    "sha256": "0ee5d9810db3779f9d076244fca52aacb8a695ca6c426a697187d1665cf41bc8",
+    "bytes": 471064
+  },
+  {
+    "title": "Time-sharing Machine",
+    "kind": "Invention",
+    "sha256": "effb9733c0e97d3646c0b7e2666cfa317fabe980dd662ff54194b2c587475b4f",
+    "bytes": 631212
+  },
+  {
+    "title": "Zine No. 10",
+    "kind": "Miniature",
+    "sha256": "24c33a645d192d021151e2b7ceb913c9c38ae485b621f8dbec52f4fabb3a3313",
+    "bytes": 117016
+  },
+  {
+    "title": "Cloud Factory",
+    "kind": "Trading card",
+    "sha256": "f91c7362c3dae05b3372a882c11fa2d0564a101400a90825f9156ab3fb81eebd",
+    "bytes": 478556
+  },
+  {
+    "title": "Sock Hat",
+    "kind": "Figure",
+    "sha256": "d3b7e31ca6d900e5b27ae339dfc2e6a67797688d1e338fa8d0b8aa7972d25cea",
+    "bytes": 1242564
+  },
+  {
+    "title": "Book Two",
+    "kind": "Miniature",
+    "sha256": "5c84d9d42cd2d23e96881b815a678256a26992f6fd1d27b6bede58818152e9dc",
+    "bytes": 97384
+  },
+  {
+    "title": "Appendage Lengthener",
+    "kind": "Invention",
+    "sha256": "699eeeebe6245078b3d93620b085245df076fa904ce7cdf8509d148fbeeda7c2",
+    "bytes": 904976
+  },
+  {
+    "title": "Worm Sweater",
+    "kind": "Trading card",
+    "sha256": "df8a755f2e2f4bd49d947c4a5e1f6d985025b66fee419067dc0573872d28d921",
+    "bytes": 444580
+  },
+  {
+    "title": "Three-legged Stool",
+    "kind": "Miniature",
+    "sha256": "6e868d90850084884007f8d3b5cd2cc6ce36776e7380ad5a03078c2ba1d1cf30",
+    "bytes": 131980
+  },
+  {
+    "title": "Two-legged Walker",
+    "kind": "Figure",
+    "sha256": "8338320d4b8fc0e1dbcbb32cf4ffebcfde68bd1edd273a964c36f68540a306fd",
+    "bytes": 353192
+  },
+  {
+    "title": "Tidal Interchange",
+    "kind": "Diorama",
+    "sha256": "8ec91087153a4e8f614582047bb878b9dc233fda6a50a6f6a711ddcb20175999",
+    "bytes": 1520312
+  },
+  {
+    "title": "Special Cheese",
+    "kind": "Trading card",
+    "sha256": "25f07212982a990cbf45f0beeb028a0c95b9fb36fae1335ff19026e75ae69403",
+    "bytes": 458888
+  },
+  {
+    "title": "Mystery Box · Studio",
+    "kind": "Toy",
+    "sha256": "e6ffbaf6dd5bdf2b83fe7a45b9e7ede48bea53ed26233c4d9b4dd4b0c813705f",
+    "bytes": 1625744
+  },
+  {
+    "title": "Indignation Device",
+    "kind": "Invention",
+    "sha256": "af69e8938042e38306aba23759c78563a5802b98355d20a257cb0cab9ca25a10",
+    "bytes": 493648
+  },
+  {
+    "title": "Glasshouse Court",
+    "kind": "Diorama",
+    "sha256": "97c87e8d02195e3d74e17155b0224ee2a2a32357de8225092bb774288adccddf",
+    "bytes": 2444828
+  }
+]

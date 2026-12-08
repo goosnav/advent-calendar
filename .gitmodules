@@ -1,0 +1,3 @@
+[submodule "vendor/goosnav-3D-assets"]
+	path = vendor/goosnav-3D-assets
+	url = git@github.com:goosnav/goosnav-3D-assets.git
