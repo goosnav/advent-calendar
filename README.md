@@ -8,7 +8,7 @@ A $0.99 Shopify pass opens 24 hotel rooms during December 2026. The 3D goose wal
 
 Use Node 24, Git LFS and npm. Run `npm ci`, `npm test`, then `npm run dev`. The public hotel and locked state run without merchant credentials. `npm run build` checks the Worker bundle. Deploy the committed client bundle and encrypted rewards with `npm run deploy` from the authorized Cloudflare account. To change the client, initialize the private asset submodule with `GIT_LFS_SKIP_SMUDGE=1 git submodule update --init --depth 1`, edit the client and run `npm run bundle`.
 
-The original goose is the procedural Three.js rig in [Goosnav 3D Comic Engine](https://github.com/goosnav/3D-comic-engine/blob/4a688a8b3248dc89de9a5375412343d561402bee/src/goose.mjs). The private 3D asset library includes that source and a portable animated GLB. The hotel adds a clipboard and pencil. The pixel fonts and shop mark come from goosnav-shopify-theme. The fallback artwork is rendered from the hotel itself.
+The original goose is the procedural Three.js rig in [Goosnav 3D Comic Engine](https://github.com/goosnav/3D-comic-engine/blob/4a688a8b3248dc89de9a5375412343d561402bee/src/goose.mjs). The private 3D asset library includes that source and a portable animated GLB. The hotel uses its bellhop variant with a smoothly skinned neck, folded wings and a fitted cap. The scene adds a clipboard and pencil. Both goose models remain available as animated GLBs in the asset library. The pixel fonts and shop mark come from goosnav-shopify-theme. The fallback artwork is rendered from the hotel itself.
 
 ## Merchant setup
 
@@ -34,3 +34,5 @@ A future app can verify current account control separately from a saved certific
 ## Verification
 
 `npm test` checks time boundaries, signing, distinct account permutations, model metadata and encrypted inventory. Maintainers can run `node scripts/smoke.mjs` with a local Worker at localhost:8795, Chrome installed, and separate local session, edition and signing keys in an ignored .dev.vars. Use the pack's reward key locally to preview the actual models. The smoke test operates only on loopback with a synthetic customer. It covers the authenticated local session, collection persistence, 3D viewer, downloads, signature and hash match, holder proof, and narrow-screen layout. This simulation does not place an order on Shopify.
+
+After deployment, run `npm run check:live` from the released revision. It verifies both domains, the live digital product and price, published graphics, guest access controls, certificate issuer, and Shopify sign-in redirect. A real paid order and customer sign-in are a separate end-to-end check.

@@ -7,7 +7,8 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "build": "wrangler deploy --dry-run --outdir dist",
-    "bundle": "esbuild client/graphics.js --bundle --format=esm --minify --legal-comments=eof --outfile=public/graphics.js"
+    "bundle": "esbuild client/graphics.js --bundle --format=esm --minify --legal-comments=eof --outfile=public/graphics.js",
+    "check:live": "node scripts/check-live.mjs"
   },
   "repository": {
     "type": "git",

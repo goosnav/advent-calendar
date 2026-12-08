@@ -1,7 +1,7 @@
 // The corridor, rooms, guest parcels and actor share the same world coordinates.
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {createGoose} from '../vendor/goosnav-3D-assets/characters/navigator-goose/goose.mjs';
+import {createPorter} from '../vendor/goosnav-3D-assets/characters/navigator-goose/porter.mjs';
 const ease=v=>v*v*(3-2*v),mix=T.MathUtils.lerp;
 const red=window.matchMedia('(prefers-reduced-motion: reduce)');
 const mat=(color,extra={})=>new T.MeshStandardMaterial({color,roughness:.78,...extra});
@@ -52,19 +52,31 @@ export function hotel(el,onRoom){
    const pendant=new T.Mesh(new T.CylinderGeometry(.20,.26,.13,12),lamp);pendant.position.set(0,3.02,z+.85);fixed.add(pendant);block(fixed,.035,.42,.035,brass,0,3.28,z+.85)}
  }
  block(fixed,5.2,3.5,.2,green,0,1.75,-43);const endPlate=new T.Mesh(new T.PlaneGeometry(1.45,.46),mat(0xffffff,{map:label('G')}));endPlate.position.set(0,1.9,-42.88);fixed.add(endPlate);
- scene.add(combine(fixed));const goose=createGoose();scene.add(goose.root);
- const board=new T.Group();goose.parts.body.add(board);board.position.set(-.21,.045,.14);board.rotation.set(-.18,-1.38,.16);block(board,.28,.35,.035,wood,0,0,0);block(board,.24,.31,.012,cream,0,0,.025);block(board,.12,.045,.023,brass,0,.154,.035);
- for(const y of [.075,.015,-.045])block(board,.125,.009,.01,wood,.023,y,.038);
- const tick=new T.Group();board.add(tick);block(tick,.04,.014,.012,pine,-.077,-.055,.046).rotation.z=-.65;block(tick,.072,.014,.012,pine,-.047,-.043,.046).rotation.z=.88;
- const pencil=new T.Group();goose.parts.bill.add(pencil);block(pencil,.15,.014,.014,brass,0,-.004,.11);block(pencil,.023,.014,.014,dark,-.078,-.004,.11);
- const shadow=new T.Mesh(new T.CircleGeometry(1,32),new T.MeshBasicMaterial({color:0x241b23,transparent:true,opacity:.30,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.scale.set(.28,.39,1);scene.add(shadow);
+ scene.add(combine(fixed));const goose=createPorter();goose.root.scale.setScalar(1.23);scene.add(goose.root);
+ const board=new T.Group();goose.parts.body.add(board);board.scale.setScalar(.87);board.position.set(-.21,.045,.14);board.rotation.set(-.18,-1.38,.16);block(board,.28,.35,.035,wood,0,0,0);block(board,.24,.31,.012,cream,0,0,.025);block(board,.12,.045,.023,brass,0,.154,.035);
+ block(board,.145,.056,.014,walnut,0,.145,.041);block(board,.132,.039,.014,brass,0,.15,.051);
+ for(const x of [-.048,.048])block(board,.011,.011,.008,cream,x,.15,.060);
+ const loop=new T.CatmullRomCurve3([new T.Vector3(-.06,.13,.025),new T.Vector3(-.07,.19,-.008),new T.Vector3(0,.195,-.054),new T.Vector3(.065,.13,-.030)]);
+ board.add(new T.Mesh(new T.TubeGeometry(loop,14,.010,6,false),walnut));
+ const sheet=brush((c,w,h)=>{c.fillStyle='#fff2ce';c.fillRect(0,0,w,h);c.fillStyle='#374a40';c.fillRect(20,26,75,5);c.fillStyle='#b98a51';c.fillRect(20,40,w-40,3);for(let n=0;n<3;n++){const y=59+n*29;c.strokeStyle='#856e56';c.lineWidth=2;c.strokeRect(18,y,15,15);c.fillStyle='#9e8b73';c.fillRect(46,y+6,65-n*6,2)}},140,180);
+ const sheetFace=new T.Mesh(new T.PlaneGeometry(.24,.31),mat(0xffffff,{map:sheet}));sheetFace.position.z=.033;board.add(sheetFace);
+ const tick=new T.Group();board.add(tick);block(tick,.022,.010,.008,pine,-.080,-.060,.043).rotation.z=-.68;block(tick,.044,.010,.008,pine,-.059,-.052,.043).rotation.z=.93;
+ const pencil=new T.Group();goose.parts.bill.add(pencil);pencil.position.set(0,-.018,.092);pencil.rotation.z=-.28;
+ block(pencil,.193,.012,.012,brass,0,0,0);block(pencil,.019,.014,.014,wine,.105,0,0);
+ const nib=new T.Mesh(new T.ConeGeometry(.009,.031,6),dark);nib.rotation.z=Math.PI/2;nib.position.x=-.107;pencil.add(nib);
+ const contact=brush((c,w,h)=>{const g=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(35,22,20,.60)');g.addColorStop(.48,'rgba(35,22,20,.36)');g.addColorStop(1,'rgba(35,22,20,0)');c.fillStyle=g;c.fillRect(0,0,w,h)},64,64);const shadow=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({map:contact,transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.scale.set(.40,.65,1);scene.add(shadow);
  let current=0,sequence=0,lastCam,drag=0,pressed,wasDragged=false,active=false;
- const q=new T.Vector3();function render(){if(!lastCam)return;const {eye,aim}=lastCam;cam.position.copy(eye);cam.position.x+=drag*.65;cam.lookAt(q.copy(aim).add(new T.Vector3(drag*.25,0,0)));shadow.position.set(goose.root.position.x,.033,goose.root.position.z);r.render(scene,cam)}
+ const q=new T.Vector3();function render(){if(!lastCam)return;const {eye,aim}=lastCam;cam.position.copy(eye);cam.position.x+=drag*.65;cam.lookAt(q.copy(aim).add(new T.Vector3(drag*.25,0,0)));shadow.position.set(goose.root.position.x,.033,goose.root.position.z);shadow.rotation.z=goose.root.rotation.y;r.render(scene,cam)}
  const resize=()=>{r.setSize(el.clientWidth,el.clientHeight,false);cam.aspect=el.clientWidth/el.clientHeight;cam.updateProjectionMatrix();render()};new ResizeObserver(resize).observe(el);
  const ray=new T.Raycaster();r.domElement.onpointerdown=e=>{pressed={x:e.clientX,id:e.pointerId,d:drag};wasDragged=false;r.domElement.setPointerCapture(e.pointerId)};r.domElement.onpointermove=e=>{if(!pressed)return;const dx=e.clientX-pressed.x;if(Math.abs(dx)>5)wasDragged=true;drag=T.MathUtils.clamp(pressed.d+dx/el.clientWidth*3,-1.2,1.2);render()};r.domElement.onpointerup=e=>{if(!pressed)return;pressed=null;if(wasDragged||active)return;const rect=r.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),cam);let obj=ray.intersectObjects(hittable,true)[0]?.object;while(obj&&!obj.userData.day)obj=obj.parent;if(obj)onRoom(obj.userData.day)};r.domElement.onpointercancel=()=>{pressed=null};
  function frame(x,z,yaw,walk,stride,bend,check,side,zoom){
-  goose.root.position.set(x,.041,z);goose.root.rotation.y=yaw;board.position.x=-side*.225;board.rotation.y=-side*1.42;goose.pose({walk,stride,neck:-bend,look:check?.36:0});tick.visible=check;
-  lastCam={eye:new T.Vector3(x-side*mix(1.05,1.65,zoom),mix(1.52,1.16,zoom),z+mix(2.98,1.82,zoom)),aim:new T.Vector3(x+side*mix(.18,.47,zoom),mix(1.12,1.00,zoom),z-mix(.94,.10,zoom))};render()
+  goose.root.position.set(x,.041,z);goose.root.rotation.y=yaw;const carry=-side;
+  board.position.set(carry*(.216+.024*bend),.065+.13*bend,.13+.12*bend);
+  board.rotation.set(-.12,carry*(1.32-.24*bend),carry*(.22+.32*bend));
+  pencil.rotation.y=carry<0?.48:Math.PI-.48;
+  goose.pose({walk,stride,neck:-bend,look:carry*(.10+.78*bend),lean:.045*bend});
+  tick.visible=check>0;tick.scale.setScalar(Math.max(.001,check));
+  lastCam={eye:new T.Vector3(x-side*mix(1.05,1.65,zoom),mix(1.52,1.16,zoom),z+mix(2.85,1.64,zoom)),aim:new T.Vector3(x+side*mix(.15,.27,zoom),mix(.98,.78,zoom),z-mix(.94,.10,zoom))};render()
  }
  function wait(ms,fn,serial){return new Promise(resolve=>{let start=performance.now();function draw(t){if(sequence!==serial){resolve();return}let p=red.matches?1:Math.min(1,(t-start)/ms);fn(p);if(p===1)resolve();else requestAnimationFrame(draw)}requestAnimationFrame(draw)})}
  async function visit(day,{open=true}={}){
@@ -76,7 +88,10 @@ export function hotel(el,onRoom){
   const path=new T.CatmullRomCurve3(pts),dist=path.getLength();
   await wait(Math.min(4300,1100+dist*250),p=>{const v=path.getPointAt(p),dir=path.getTangentAt(p);frame(v.x,v.z,Math.atan2(dir.x,dir.z),p*dist*11,1,0,false,side,p*.80)},serial);
   if(sequence!==serial)return;
-  await wait(1050,p=>{leaves[day-1].rotation.y=open?ease(Math.min(1,p*1.6))*1.51:0;frame(endX,z+.08,side*Math.PI/2,p*2,0,Math.sin(p*Math.PI)*.81,p>.77,side,.80+.20*p)},serial);active=false;
+  await wait(1380,p=>{leaves[day-1].rotation.y=open?ease(Math.min(1,p*2.4))*1.51:0;
+   const dip=open?Math.sin(Math.PI*T.MathUtils.clamp((p-.28)/.68,0,1)):0;
+   const mark=open?ease(T.MathUtils.clamp((p-.57)/.15,0,1)):0;
+   frame(endX,z+.08,side*(Math.PI/2-.98*ease(T.MathUtils.clamp((p-.69)/.31,0,1))),p*2,0,dip*.96,mark,side,.80+.20*p)},serial);active=false;
  }
  function lobby(){frame(-.45,2.35,Math.PI,0,0,0,false,-1,0)}resize();lobby();
  return {visit,lobby};
