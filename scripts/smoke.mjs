@@ -6,7 +6,7 @@ if(!local||local===fs.readFileSync('.private/HANDOFF_KEY','utf8').trim())throw E
 const id=String(BigInt('0x'+crypto.randomBytes(7).toString('hex'))),claim='goosnav-advent-2026.'+id+'.'+Math.floor(Date.now()/1000);
 const req=(path,opts={})=>fetch(origin+path,opts);
 assert.equal((await req('/api/doors/1/model')).status,401);assert.equal((await req('/vault/1.bin')).status,404);
-const x=await req('/access',{method:'POST',headers:{Origin:store},body:new URLSearchParams({claim,signature:await sign(local,claim)}),redirect:'manual'});assert.equal(x.status,303,'Shopify handoff');const cookie=x.headers.get('set-cookie').split(';')[0];
+const cv='advent-session-2026.'+id+'.'+Math.floor(Date.now()/1000),cookie='__Host-goosnav_advent='+cv+'.'+await sign(local,cv);
 const headers={Cookie:cookie,Origin:origin};const state=await(await req('/api/state',{headers})).json();assert.ok(state.paid);assert.ok(state.through>=1);
 assert.equal((await req('/api/doors/1/model',{headers})).status,403);
 if(state.through<24)assert.equal((await req('/api/doors/24/open',{method:'POST',headers})).status,403);

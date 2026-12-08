@@ -1,5 +1,6 @@
 import {DurableObject} from 'cloudflare:workers';
-import {STORE,HOME,unlocked,bytes,hex,sign,identity,doorOrder,personalize,envelope} from './core.js';
+import {HOME,unlocked,bytes,hex,sign,identity,doorOrder,personalize,envelope} from './core.js';
+import {shopifyAuth} from './shopify.js';
 import cards from './manifest.json';
 export class Collection extends DurableObject {
  async list(){return (await this.ctx.storage.get('opened'))||{}}
@@ -14,13 +15,7 @@ async function route(req,env){
  const u=new URL(req.url),p=u.pathname,now=Math.floor(Date.now()/1000);
  if(u.hostname==='advent-calendar.goosnav.shop')return redirect(HOME+p+u.search);
  if(p.startsWith('/vault/')||p==='/vault')return json({error:'Not found'},404);
- if(p==='/access'){
-  if(req.method!=='POST'||![STORE,'https://goosnav.shop'].includes(req.headers.get('origin')))return json({error:'Enter through your Shopify account.'},403);
-  const f=await req.formData(),id=await identity(env.HANDOFF_KEY,String(f.get('claim')),String(f.get('signature')),'ticket',now);
-  if(!id)return new Response('This pass link expired. Open it again from your Shopify account.',{status:403,headers:privateHeaders});
-  const v='advent-session-2026.'+id+'.'+now;
-  return redirect(HOME+'/',serialize(v+'.'+await sign(env.HANDOFF_KEY,v),1800));
- }
+ if(p==='/auth/login'||p==='/auth/callback')return shopifyAuth(req,env);
  if(p==='/issuer.json'&&env.CERT_KEY){const {kty,crv,x}=JSON.parse(env.CERT_KEY);return json({kty,crv,x})}
  if(!p.startsWith('/api/')){
   if(!['GET','HEAD'].includes(req.method))return json({error:'Method not allowed'},405);
@@ -63,4 +58,4 @@ async function route(req,env){
  return new Response(JSON.stringify(await envelope(env.CERT_KEY,payload),null,2),{headers:{...privateHeaders,'content-type':'application/json','content-disposition':'attachment; filename="goosnav-day-'+day+'-certificate.json"'}});
  }
 }
-export default {async fetch(req,env){try{return await route(req,env)}catch(e){console.error('Advent request failed',e.name);return json({error:'The post office is temporarily unavailable. Please try again.'},503)}}};
+export default {async fetch(req,env){try{return await route(req,env)}catch(e){console.error('Advent request failed',e.name);return json({error:'Advent Hotel is temporarily unavailable. Please try again.'},503)}}};

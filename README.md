@@ -2,7 +2,7 @@
 
 A $0.99 Shopify pass opens 24 hotel rooms during December 2026. The 3D goose walks to the next available room, opens the door and marks its clipboard. Customers can inspect, rotate and save real GLB files with signed edition certificates. Missed days stay available. The store uses America/Denver.
 
-**Live:** [Advent Hotel](https://advent.goosnav.shop/) · [Shopify pass](https://www.goosnav.shop/products/goosnav-advent-calendar-2026) · [Sign in](https://www.goosnav.shop/pages/advent-access) · [Certificate desk](https://advent.goosnav.shop/verify). The advent-calendar.goosnav.shop alias redirects to the primary hostname so both use one session.
+**Live:** [Advent Hotel](https://advent.goosnav.shop/) · [Shopify pass](https://www.goosnav.shop/products/goosnav-advent-calendar-2026) · [Sign in](https://advent.goosnav.shop/auth/login) · [Certificate desk](https://advent.goosnav.shop/verify). The advent-calendar.goosnav.shop alias redirects to the primary hostname so both use one session.
 
 ## Run
 
@@ -12,11 +12,11 @@ The original goose is the procedural Three.js rig in [Goosnav 3D Comic Engine](h
 
 ## Merchant setup
 
-The live Shopify theme has an isolated copy of `shopify/page.advent-access.liquid` on the page with handle `advent-access`. It checks the signed-in customer's orders for a paid, uncancelled order containing variant 68326512787609 at a positive line price. A partially refunded order fails closed. A two-minute HMAC claim is posted to the Worker, which sets a 30-minute host-only session. The template never sends Shopify order records to Cloudflare. Cloudflare stores opened room numbers and their issue dates per account. Signing out of the hotel clears the calendar session. After expiry, return through the Shopify pass page.
+The shop sells only the calendar product. No theme template, store menu link or separate Shopify page is required. The Shopify Headless client named Advent Hotel registers the public PKCE callback at `https://advent.goosnav.shop/auth/callback`. The Worker uses the store's official authorization and Customer Account API endpoints from Shopify discovery, exchanges the code, and checks the signed-in customer's paid orders for variant 68326512787609. Refunded or cancelled purchases do not qualify. The access token is discarded after checking. The Worker keeps a 30-minute host-only session. Cloudflare stores opened room numbers and their issue dates for the customer.
 
 Four Worker secrets are required for the paid flow. Keep backups of the originals in an owner-controlled secret store.
 
-- `HANDOFF_KEY` is the same secret as the shop-owned metafield `goosnav_advent.handoff_2026`. Its Storefront API and Customer Account API access must remain NONE.
+- `HANDOFF_KEY` signs the short-lived hotel session and stays on the Worker.
 - `EDITION_KEY` fixes the season's assignments, pseudonymous collector IDs and edition IDs. Preserve it for the entire life of this edition.
 - `REWARD_KEY` is the AES-256-GCM key for the published encrypted GLBs.
 - `CERT_KEY` is the private Ed25519 JWK. The public key is published at `/issuer.json`. Keep a trusted copy for independent verification.
@@ -33,4 +33,4 @@ A future app can verify current account control separately from a saved certific
 
 ## Verification
 
-`npm test` checks time boundaries, signing, distinct account permutations, model metadata and encrypted inventory. Maintainers can run `node scripts/smoke.mjs` with a local Worker at localhost:8795, Chrome installed, and separate local handoff, edition and signing keys in an ignored .dev.vars. Use the pack's reward key locally to preview the actual models. The smoke test operates only on loopback with a synthetic customer. It covers the signed handoff, collection persistence, 3D viewer, downloads, signature and hash match, holder proof, and narrow-screen layout. This simulation does not place an order on Shopify.
+`npm test` checks time boundaries, signing, distinct account permutations, model metadata and encrypted inventory. Maintainers can run `node scripts/smoke.mjs` with a local Worker at localhost:8795, Chrome installed, and separate local session, edition and signing keys in an ignored .dev.vars. Use the pack's reward key locally to preview the actual models. The smoke test operates only on loopback with a synthetic customer. It covers the authenticated local session, collection persistence, 3D viewer, downloads, signature and hash match, holder proof, and narrow-screen layout. This simulation does not place an order on Shopify.
